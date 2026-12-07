@@ -26,6 +26,12 @@ classifiers = [
 mycelium-desirepath-gestalt-graph = "mycelium_desirepath_gestalt_graph.cli:main"
 mycelium-desirepath-gestalt-graph-mcp = "mycelium_desirepath_gestalt_graph.mcp_server:main"
 
+[project.urls]
+Homepage = "https://skupriienko.github.io/"
+Repository = "https://github.com/skupriienko/mycelium-desirepath-gestalt-graph"
+Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
+Issues = "https://github.com/skupriienko/mycelium-desirepath-gestalt-graph/issues"
+
 [tool.setuptools.packages.find]
 where = ["src"]
 

@@ -5,8 +5,8 @@ import io
 import json
 from pathlib import Path
 
-from mycelium_desirepath_gestalt_graph.cli import main as cli_main
-from mycelium_desirepath_gestalt_graph.mcp_server import (
+from desirepath.cli import main as cli_main
+from desirepath.mcp_server import (
     MAX_STDIN_LINE_BYTES,
     PROTOCOL_VERSION,
     serve_stdio,

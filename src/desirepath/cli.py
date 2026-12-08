@@ -1,4 +1,4 @@
-"""CLI entrypoint for mycelium-desirepath-gestalt-graph."""
+"""CLI entrypoint for desirepath."""
 from __future__ import annotations
 
 import argparse
@@ -21,7 +21,7 @@ def _read_json(path: str) -> Any:
 def build_parser() -> argparse.ArgumentParser:
     """Build CLI argument parser."""
     parser = argparse.ArgumentParser(
-        prog="mycelium-desirepath-gestalt-graph",
+        prog="desirepath",
         description="Mycelial Pheromone Router, Desire-Path Macro Miner, and Gestalt Detector.",
     )
     sub = parser.add_subparsers(dest="command", required=True)

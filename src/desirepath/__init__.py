@@ -1,4 +1,4 @@
-"""mycelium-desirepath-gestalt-graph: Mycelial routing, Desire Paths, and Gestalt."""
+"""desirepath: Mycelial routing, Desire Paths, and Gestalt."""
 from __future__ import annotations
 
 from .desire_path import mine_desire_paths
@@ -16,3 +16,5 @@ __all__ = [
     "mine_desire_paths",
     "run_graph_audit",
 ]
+
+__version__ = "0.1.1"

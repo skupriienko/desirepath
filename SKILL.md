@@ -1,9 +1,9 @@
 ---
-name: mycelium-desirepath-gestalt-graph
+name: desirepath
 description: OSS Apache-2.0 Slime-Mold Pheromone-Decay Resilient Graph Router, CLI Desire-Path Macro Miner, and Gestalt Spec Closure Detector.
 ---
 
-# mycelium-desirepath-gestalt-graph
+# desirepath
 
 Route resilient multi-path knowledge and dependency graphs with pheromone decay, mine frequent CLI/tool-call sequences into macro shortcuts, and detect missing components or unclosed loops in specifications with zero runtime dependencies.
 
@@ -11,19 +11,19 @@ Route resilient multi-path knowledge and dependency graphs with pheromone decay,
 
 ```bash
 # Find top-k resilient mycelial paths with pheromone weighting
-mycelium-desirepath-gestalt-graph mycelium-route --source api --target db --k 3 --input graph.json
+desirepath mycelium-route --source api --target db --k 3 --input graph.json
 
 # Mine frequent CLI/tool-call desire paths and recommend macros
-mycelium-desirepath-gestalt-graph desire-paths --min-support 2 --max-len 4 --input traces.json
+desirepath desire-paths --min-support 2 --max-len 4 --input traces.json
 
 # Audit specification structural closure and missing components
-mycelium-desirepath-gestalt-graph gestalt-check --input spec.json
+desirepath gestalt-check --input spec.json
 
 # Run combined graph, desire-path, and gestalt audit
-mycelium-desirepath-gestalt-graph graph-audit --input bundle.json
+desirepath graph-audit --input bundle.json
 
 # Start MCP stdio JSON-RPC 2.0 server (protocol 2026-07-28)
-mycelium-desirepath-gestalt-graph-mcp
+desirepath-mcp
 ```
 
 ## Consolidated Capabilities

@@ -1,9 +1,9 @@
-"""Mutation, boundary, and fuzz tests for mycelium-desirepath-gestalt-graph."""
+"""Mutation, boundary, and fuzz tests for desirepath."""
 from __future__ import annotations
 
 import random
 
-from mycelium_desirepath_gestalt_graph import (
+from desirepath import (
     MycelialGraph,
     check_gestalt_closure,
     mine_desire_paths,

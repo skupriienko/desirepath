@@ -1,65 +1,66 @@
-# Mycelium Desire-Path & Gestalt Graph
+# desirepath
 
-Slime-mold pheromone-decay resilient graph router, CLI/tool-call desire-path macro miner, and Gestalt spec closure detector.
+[![CI](https://github.com/skupriienko/desirepath/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/desirepath/actions/workflows/ci.yml) ![Version v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue.svg) ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-3776AB.svg) ![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg) ![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg) ![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
 
-[![CI](https://github.com/skupriienko/mycelium-desirepath-gestalt-graph/actions/workflows/ci.yml/badge.svg)](https://github.com/skupriienko/mycelium-desirepath-gestalt-graph/actions/workflows/ci.yml) [![Python 3.11+](https://img.shields.io/badge/python-3.11+-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/) [![Zero Dependencies](https://img.shields.io/badge/dependencies-0%20runtime-2ea44f.svg)](pyproject.toml) [![MCP 2026-07-28](https://img.shields.io/badge/MCP-2026--07--28-6f42c1.svg)](https://modelcontextprotocol.io/) [![License](https://img.shields.io/badge/license-Apache--2.0-blue.svg)](LICENSE) [![Try Live](https://img.shields.io/badge/Try%20Live-skupriienko.github.io%2F%23ai--lab-ff69b4.svg)](https://skupriienko.github.io/#ai-lab)
-
-## Why It Exists & First-Principles Architecture
-
-Static dependency graphs ignore how workflows actually evolve under load, while informal specs frequently ship with dangling references and missing acceptance sections. `mycelium-desirepath-gestalt-graph` combines biologically inspired pheromone-decay k-shortest resilient routing, sequential desire-path macro mining from execution logs, and Gestalt structural closure checks.
-
-| Module | Responsibility |
-| :--- | :--- |
-| `mycelium.py` | Pheromone-weighted resilient k-path router (`MycelialGraph`, `MycelialEdge`, `build_mycelial_graph`) |
-| `desire_path.py` | Frequent sequential CLI/tool-call n-gram macro miner (`mine_desire_paths`) |
-| `gestalt.py` | Specification structural closure and dangling-link detector (`check_gestalt_closure`) |
-| `engine.py` | Unified graph audit pipeline (`run_graph_audit`) |
-| `cli.py` | CLI with `mycelium-route`, `desire-paths`, `gestalt-check`, and `graph-audit` |
-| `mcp_server.py` | Stdio JSON-RPC 2.0 MCP server (`2026-07-28`) |
+Detect brittle single-path workflows, repetitive CLI/tool-call sequences, and incomplete specs before handoff: pheromone-decay k-path graph router, n-gram desire-path macro miner, and Gestalt closure checker.
 
 ## Installation
 
 ```bash
-pip install "git+https://github.com/skupriienko/mycelium-desirepath-gestalt-graph.git"
+pip install -e .
 ```
 
-## CLI Quickstart
+## Quickstart
+
+Run the verified quickstart script:
 
 ```bash
-python -m mycelium_desirepath_gestalt_graph.cli mycelium-route --source api --target db --k 3 --input graph.json
-python -m mycelium_desirepath_gestalt_graph.cli desire-paths --min-support 2 --input traces.json
-python -m mycelium_desirepath_gestalt_graph.cli gestalt-check --input spec.md
-python -m mycelium_desirepath_gestalt_graph.cli graph-audit --input bundle.json
+python examples/quickstart.py
+desirepath --help
 ```
-
-## Python API Quickstart
 
 ```python
-from mycelium_desirepath_gestalt_graph import (
-    build_mycelial_graph,
-    mine_desire_paths,
-    check_gestalt_closure,
-)
+"""Quickstart example for desirepath."""
+from desirepath import build_mycelial_graph, check_gestalt_closure, mine_desire_paths
 
-traces = [["lint", "test", "build"], ["lint", "test", "build", "tag"]]
-macros = mine_desire_paths(traces, min_support=2)
+g = build_mycelial_graph([
+    {"source": "start", "target": "mid", "distance": 1.0, "pheromone": 2.0},
+    {"source": "mid", "target": "end", "distance": 1.0, "pheromone": 2.0},
+])
+paths = g.find_resilient_paths("start", "end", k=2)
+assert paths
+
+macros = mine_desire_paths([["git", "status", "pytest"], ["git", "status", "pytest"]], min_support=2)
+assert macros["macros"]
+
+closure = check_gestalt_closure({
+    "sections": {"problem": True, "interface": True, "constraints": True, "verification": True, "rollback": True}
+})
+assert closure["is_closed"] is True
+print("desirepath quickstart OK:", len(macros["macros"]))
 ```
 
-## MCP Server Configuration
+## Technical Architecture & Specialist Reference
 
-`mycelium-desirepath-gestalt-graph` ships a zero-dependency stdio JSON-RPC 2.0 MCP server (`2026-07-28`) exposing: `route_mycelium_paths`, `mine_desire_paths`, `check_gestalt_closure`, `run_graph_audit`, `check_license_status`.
+See [docs/spec.md](docs/spec.md) for the full specification.
 
-```json
-{
-  "mcpServers": {
-    "mycelium-desirepath-gestalt-graph": {
-      "command": "mycelium-desirepath-gestalt-graph-mcp",
-      "args": []
-    }
-  }
-}
-```
+| Component | Responsibility |
+| :--- | :--- |
+| `mycelium.py` | Pheromone-weighted resilient k-path router (`MycelialGraph`, `MycelialEdge`, `build_mycelial_graph`). |
+| `desire_path.py` | Frequent sequential CLI/tool-call n-gram macro miner (`mine_desire_paths`). |
+| `gestalt.py` | Spec structural closure and dangling-link detector (`check_gestalt_closure`). |
+| `engine.py` | Unified graph audit pipeline (`run_graph_audit`). |
+| `cli.py` & `mcp_server.py` | CLI (`mycelium-route`, `desire-paths`, `gestalt-check`, `graph-audit`) and MCP server. |
 
-## License
+- **CLI subcommands:** `mycelium-route`, `desire-paths`, `gestalt-check`, `graph-audit`
+- **MCP server:** `desirepath-mcp` (stdio JSON-RPC 2.0)
 
-Licensed under **Apache-2.0**. See [LICENSE](LICENSE) for full terms.
+## When NOT to Use
+
+- You need a distributed graph database (Neo4j) or GPU-accelerated GNN training.
+- Your execution traces lack discrete tool/command tokens.
+- You want automated prose rewriting rather than structural section-closure checks.
+
+## Maintainer
+
+Serhii Kupriienko (@skupriienko) — https://github.com/skupriienko · https://skupriienko.github.io/

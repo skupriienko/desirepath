@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "mycelium-desirepath-gestalt-graph"
-version = "0.1.0"
-description = "OSS Apache-2.0 Slime-Mold Pheromone-Decay Resilient Graph Router, CLI/Tool-Call Desire-Path Macro Miner, and Gestalt Spec Closure Detector."
+name = "desirepath"
+version = "0.1.1"
+description = "Detect brittle single-path workflows, repetitive CLI/tool-call sequences, and incomplete specs before handoff: pheromone-decay k-path graph router, n-gram desire-path macro miner, and Gestalt closure checker."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
@@ -23,14 +23,14 @@ classifiers = [
 ]
 
 [project.scripts]
-mycelium-desirepath-gestalt-graph = "mycelium_desirepath_gestalt_graph.cli:main"
-mycelium-desirepath-gestalt-graph-mcp = "mycelium_desirepath_gestalt_graph.mcp_server:main"
+desirepath = "desirepath.cli:main"
+desirepath-mcp = "desirepath.mcp_server:main"
 
 [project.urls]
 Homepage = "https://skupriienko.github.io/"
-Repository = "https://github.com/skupriienko/mycelium-desirepath-gestalt-graph"
+Repository = "https://github.com/skupriienko/desirepath"
 Interactive_Lab = "https://skupriienko.github.io/#ai-lab"
-Issues = "https://github.com/skupriienko/mycelium-desirepath-gestalt-graph/issues"
+Issues = "https://github.com/skupriienko/desirepath/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

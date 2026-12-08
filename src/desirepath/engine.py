@@ -59,7 +59,7 @@ def run_graph_audit(bundle: dict[str, Any]) -> dict[str, Any]:
 def check_license_status() -> dict[str, str]:
     """Return OSS Apache-2.0 license metadata."""
     return {
-        "package": "mycelium-desirepath-gestalt-graph",
+        "package": "desirepath",
         "license": "Apache-2.0",
         "model": "oss",
     }

@@ -9,8 +9,8 @@ from .desire_path import mine_desire_paths
 from .engine import build_mycelial_graph, check_license_status, run_graph_audit
 from .gestalt import check_gestalt_closure
 
-SERVER_NAME = "mycelium-desirepath-gestalt-graph-mcp"
-SERVER_VERSION = "0.1.0"
+SERVER_NAME = "desirepath-mcp"
+SERVER_VERSION = "0.1.1"
 PROTOCOL_VERSION = "2026-07-28"
 MAX_STDIN_LINE_BYTES = 4_194_304
 
@@ -215,7 +215,7 @@ def serve_stdio(stdin: TextIO | None = None, stdout: TextIO | None = None) -> in
 
 
 def main() -> int:
-    """Entrypoint for mycelium-desirepath-gestalt-graph-mcp."""
+    """Entrypoint for desirepath-mcp."""
     return serve_stdio()
 
 

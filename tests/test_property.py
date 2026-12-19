@@ -1,4 +1,5 @@
 """Property-based invariant tests for mycelium, desire paths, and gestalt."""
+
 from __future__ import annotations
 
 import random

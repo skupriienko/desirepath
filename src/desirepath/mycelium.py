@@ -1,4 +1,5 @@
 """Slime-mold pheromone-decay multi-path resilient graph router (#186 / #164)."""
+
 from __future__ import annotations
 
 import heapq

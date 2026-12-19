@@ -1,4 +1,5 @@
 """Unified graph, desire-path, and Gestalt pipeline engine."""
+
 from __future__ import annotations
 
 from typing import Any

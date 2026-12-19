@@ -1,4 +1,5 @@
 """Integration tests for CLI subcommands and MCP 2026-07-28 stdio server."""
+
 from __future__ import annotations
 
 import io
@@ -19,9 +20,7 @@ def test_cli_all_subcommands(tmp_path: Path) -> None:
         json.dumps({"edges": [{"source": "a", "target": "b", "distance": 1.0, "pheromone": 2.0}]}),
         encoding="utf-8",
     )
-    rc = cli_main(
-        ["mycelium-route", "--source", "a", "--target", "b", "--input", str(graph_file)]
-    )
+    rc = cli_main(["mycelium-route", "--source", "a", "--target", "b", "--input", str(graph_file)])
     assert rc == 0
 
     traces_file = tmp_path / "traces.json"

@@ -1,4 +1,5 @@
 """desirepath: Mycelial routing, Desire Paths, and Gestalt."""
+
 from __future__ import annotations
 
 from .desire_path import mine_desire_paths
@@ -17,4 +18,4 @@ __all__ = [
     "run_graph_audit",
 ]
 
-__version__ = "0.1.1"
+__version__ = "0.1.2"

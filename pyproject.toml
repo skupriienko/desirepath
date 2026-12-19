@@ -1,17 +1,17 @@
 [build-system]
-requires = ["setuptools>=84.2.1"]
+requires = ["setuptools>=75.0.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "desirepath"
-version = "0.1.1"
+version = "0.1.2"
 description = "Detect brittle single-path workflows, repetitive CLI/tool-call sequences, and incomplete specs before handoff: pheromone-decay k-path graph router, n-gram desire-path macro miner, and Gestalt closure checker."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.11"
 dependencies = []
 authors = [
-    { name = "TOKQOR Systems" }
+    { name = "Serhii Kupriienko" }
 ]
 keywords = ["mycelium", "pheromone", "graph-router", "desire-path", "gestalt", "mcp"]
 classifiers = [
@@ -52,3 +52,6 @@ strict = true
 python_version = "3.11"
 warn_return_any = true
 warn_unused_configs = true
+
+[tool.setuptools.package-data]
+desirepath = ["py.typed"]

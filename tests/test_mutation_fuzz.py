@@ -1,4 +1,5 @@
 """Mutation, boundary, and fuzz tests for desirepath."""
+
 from __future__ import annotations
 
 import random

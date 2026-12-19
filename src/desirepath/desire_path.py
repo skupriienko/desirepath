@@ -1,4 +1,5 @@
 """CLI and tool-call Desire Paths sequence miner (#16 Path / Stezhka)."""
+
 from __future__ import annotations
 
 from collections import Counter
@@ -50,10 +51,7 @@ def mine_desire_paths(
         )
     )
     top = candidates[: max(int(top_k), 1)]
-    macros = [
-        {"macro_name": f"desire_macro_{idx + 1}", **item}
-        for idx, item in enumerate(top)
-    ]
+    macros = [{"macro_name": f"desire_macro_{idx + 1}", **item} for idx, item in enumerate(top)]
 
     return {
         "trace_count": len(traces),

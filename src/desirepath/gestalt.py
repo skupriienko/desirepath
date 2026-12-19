@@ -1,4 +1,5 @@
 """Gestalt missing-component and structural-closure detector (#137)."""
+
 from __future__ import annotations
 
 from typing import Any
@@ -44,9 +45,7 @@ def check_gestalt_closure(
     present = len(required_sections) - len(missing_sections)
     sec_ratio = float(present) / float(max(len(required_sections), 1))
     if components:
-        closed_count = sum(
-            1 for c in components if out_deg.get(c, 0) > 0 and in_deg.get(c, 0) > 0
-        )
+        closed_count = sum(1 for c in components if out_deg.get(c, 0) > 0 and in_deg.get(c, 0) > 0)
         comp_ratio = float(closed_count) / float(len(components))
     else:
         comp_ratio = 1.0

@@ -1,4 +1,5 @@
 """Unit tests for MycelialGraph, Desire Paths miner, and Gestalt closure."""
+
 from __future__ import annotations
 
 import math
